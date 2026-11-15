@@ -2,11 +2,12 @@ import { useRef, useState } from 'react'
 import { Card } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { downloadBlob } from '../../lib/download'
-import { downloadObjectsAsCsv } from '../../lib/csv'
 import { indexedDbBandStore, type BandFileRecord, type HistoryEntry } from '../../lib/band/bandFileStore'
 import { clearBandIndex } from '../../lib/band/bandIndex'
 import { exportStrengthLog, importStrengthLog, clearAllWorkouts } from '../../db/strengthLog'
-import { loadWorkoutHistory, sportLabel } from '../history/useWorkoutHistory'
+import { loadWorkoutHistory } from '../history/useWorkoutHistory'
+import { buildWorkoutLogCsv } from '../history/workoutLogExport'
+import { useUnits } from '../../app/units'
 
 const BACKUP_VERSION = 1
 
@@ -22,31 +23,12 @@ const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 export function BackupCard({ bare = false }: { bare?: boolean } = {}) {
   const Shell = bare ? 'div' : Card
   const [msg, setMsg] = useState<string | null>(null)
+  const { units } = useUnits()
   const fileRef = useRef<HTMLInputElement>(null)
 
   const csv = async () => {
     const items = await loadWorkoutHistory()
-    downloadObjectsAsCsv(
-      'bettergarmin-workouts',
-      items
-        .filter((i) => i.kind !== 'pending')
-        .map((i) => {
-          const a = i.kind === 'band' ? i.activity : null
-          const w = i.kind === 'log' ? i.workout : null
-          return {
-            date: i.at ? new Date(i.at).toISOString() : '',
-            name: i.title,
-            type: a ? sportLabel(a) : i.type,
-            source: i.kind === 'band' ? 'band' : (w?.source ?? 'manual'),
-            duration_min: a?.elapsed != null ? Math.round(a.elapsed / 60) : w?.startedAtEpochMs && w.finishedAtEpochMs ? Math.round((w.finishedAtEpochMs - w.startedAtEpochMs) / 60000) : '',
-            calories: a?.calories ?? '',
-            avg_hr: a?.avgHr ?? '',
-            max_hr: a?.maxHr ?? '',
-            sets: w ? w.sets.length : (a?.sets?.length ?? ''),
-            notes: (i.kind === 'band' ? i.entry?.notes : w?.notes) ?? '',
-          }
-        }),
-    )
+    await downloadBlob(`bettergarmin-workout-log-${new Date().toISOString().slice(0, 10)}.csv`, buildWorkoutLogCsv(items, units), 'text/csv;charset=utf-8')
   }
 
   const backup = async () => {
@@ -100,7 +82,7 @@ export function BackupCard({ bare = false }: { bare?: boolean } = {}) {
       </div>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={csv}>
-          Workouts CSV
+          Full workout log (CSV)
         </Button>
         <Button variant="secondary" onClick={backup}>
           Back up everything

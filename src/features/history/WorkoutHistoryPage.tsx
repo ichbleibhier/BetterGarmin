@@ -6,6 +6,9 @@ import { useUnits } from '../../app/units'
 import { formatDistance } from '../../lib/units'
 import { formatDuration, useWorkoutHistory, type HistoryItem } from './useWorkoutHistory'
 import { SaveStatus } from './SaveStatus'
+import { Button } from '../../components/ui/Button'
+import { downloadBlob } from '../../lib/download'
+import { buildWorkoutLogCsv } from './workoutLogExport'
 
 type Filter = 'all' | 'band' | 'log'
 
@@ -24,6 +27,14 @@ export function WorkoutHistoryPage() {
   const { units } = useUnits()
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
+  const [exportMsg, setExportMsg] = useState<string | null>(null)
+  const hasWorkouts = (items ?? []).some((i) => i.kind !== 'pending')
+
+  const downloadLog = async () => {
+    const csv = buildWorkoutLogCsv(items ?? [], units)
+    const how = await downloadBlob(`bettergarmin-workout-log-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8')
+    if (how !== 'cancelled') setExportMsg('Every workout, one row per set. Opens in Numbers, Excel or Google Sheets.')
+  }
 
   const shown = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
@@ -41,6 +52,17 @@ export function WorkoutHistoryPage() {
         <h1 className="page-title">Workout history</h1>
         <p className="text-sm text-[var(--text-secondary)]">Band recordings and logged strength sessions.</p>
       </div>
+
+      {hasWorkouts && (
+        <div className="flex flex-col items-start gap-1">
+          <Button variant="secondary" onClick={downloadLog}>
+            Download full workout log
+          </Button>
+          <p className="text-xs text-[var(--text-tertiary)]" role="status">
+            {exportMsg ?? 'Every workout with all exercises, sets, reps, weights, rests and notes.'}
+          </p>
+        </div>
+      )}
 
       <input
         type="search"
