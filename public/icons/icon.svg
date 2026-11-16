@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="orbitA" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#6366f1" />
-    </linearGradient>
-    <linearGradient id="orbitB" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#34d399" />
-      <stop offset="100%" stop-color="#38bdf8" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0a0b0f" />
-  <circle cx="25" cy="32" r="16.5" fill="none" stroke="url(#orbitA)" stroke-width="5.5" />
-  <circle cx="39" cy="32" r="16.5" fill="none" stroke="url(#orbitB)" stroke-width="5.5" opacity="0.92" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="#5b3df5"/><path transform="translate(15.20 47) scale(0.044 -0.044)" fill="#ffffff" d="M69 0V660H354Q416 660 465.5 649.5Q515 639 550.0 617.5Q585 596 603.5 562.5Q622 529 622 483Q622 444 605.5 415.0Q589 386 554.0 368.0Q519 350 461 344V327Q557 321 603.0 281.0Q649 241 649 173Q649 115 618.0 77.0Q587 39 527.0 19.5Q467 0 379 0ZM223 128H373Q434 128 463.0 145.5Q492 163 492 201Q492 243 457.0 264.0Q422 285 350 285H223ZM223 383H328Q399 383 432.0 402.5Q465 422 465 461Q465 499 434.5 516.5Q404 534 342 534H223Z"/><circle cx="47" cy="17" r="5" fill="#c7f05a"/></svg>
