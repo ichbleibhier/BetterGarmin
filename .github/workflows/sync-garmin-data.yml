@@ -86,9 +86,11 @@ jobs:
           path: ~/.cache/pip
           key: pip-garmindb-${{ runner.os }}
 
+      # Pinned: GarminDB 4 / fitfile 2 (Nov 2026) changed the code the patches below edit, and the sync broke.
+      # Move these forward on purpose, after checking the patches still apply.
       - name: Install garmindb
         if: steps.check.outputs.ready == 'true'
-        run: pip install --disable-pip-version-check garmindb
+        run: pip install --disable-pip-version-check "garmindb==3.9.0" "fitfile==1.2.0" "idbutils==1.2.0"
 
       # GarminDB's --latest downloads up to *yesterday*, so last night's sleep (dated today) and today's
       # summary never arrive until tomorrow. Make the range include today. Recent days are re-downloaded on
@@ -105,7 +107,8 @@ jobs:
             sed -i 's/^    walking             = 6$/    walking             = 6\n    activity_13         = 13/' "$f"
             echo "Patched $f"
           else
-            echo "::warning::fitfile changed; couldn't add activity type 13."
+            echo "::error::fitfile changed; couldn't add activity type 13, so monitoring data would fail to import."
+            exit 1
           fi
 
       - name: Include today in GarminDB's download range
