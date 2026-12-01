@@ -17,9 +17,9 @@ bucket_name = "bettergarmin-data"
 crons = ["*/15 * * * *"]
 
 [vars]
-ALLOWED_ORIGIN = "https://brother12334.github.io"
+ALLOWED_ORIGIN = "https://ichbleibhier.github.io"
 # For the app's "Sync now" button (also set the GITHUB_TOKEN secret, see docs/cloud-sync.md).
-GITHUB_REPO = "brother12334/BetterGarmin"
+GITHUB_REPO = "ichbleibhier/BetterGarmin"
 GITHUB_REF = "claude/bettergarmin-web-app-vdfhxe"
 
 # ACCESS_TOKEN is a secret, not a var — set it after first deploy with:

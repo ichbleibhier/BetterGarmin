@@ -23,7 +23,7 @@ interface WizardState {
 }
 
 const STORAGE_KEY = 'bettergarmin:cloudWizard'
-const UPSTREAM = 'https://github.com/brother12334/BetterGarmin'
+const UPSTREAM = 'https://github.com/ichbleibhier/BetterGarmin'
 
 function randomToken(): string {
   const bytes = new Uint8Array(32)

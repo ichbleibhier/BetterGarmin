@@ -144,7 +144,7 @@ export function MorePage() {
             <p className="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight">Not set up yet.</p>
             <p className="mt-1 text-sm font-semibold opacity-80">
               One-time setup with your own free Cloudflare account.{' '}
-              <a href="https://github.com/brother12334/BetterGarmin/blob/main/docs/cloud-sync.md" target="_blank" rel="noreferrer" className="underline">
+              <a href="https://github.com/ichbleibhier/BetterGarmin/blob/main/docs/cloud-sync.md" target="_blank" rel="noreferrer" className="underline">
                 How sync works
               </a>
             </p>
@@ -277,9 +277,9 @@ export function MorePage() {
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {[
-            ['Source on GitHub', 'https://github.com/brother12334/BetterGarmin'],
-            ['Setup guide', 'https://github.com/brother12334/BetterGarmin#readme'],
-            ['Report a problem', 'https://github.com/brother12334/BetterGarmin/issues'],
+            ['Source on GitHub', 'https://github.com/ichbleibhier/BetterGarmin'],
+            ['Setup guide', 'https://github.com/ichbleibhier/BetterGarmin#readme'],
+            ['Report a problem', 'https://github.com/ichbleibhier/BetterGarmin/issues'],
           ].map(([label, href]) => (
             <a key={href} href={href} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--bg-panel)] px-4 py-2 text-sm font-bold">
               {label}

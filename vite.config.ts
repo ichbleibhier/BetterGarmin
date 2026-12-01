@@ -30,7 +30,7 @@ function appVersion(): string {
 // taken from the repo name in CI (forks under another name just work); BASE_PATH overrides it.
 const REPO_NAME = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'BetterGarmin'
 const REPO_BASE = process.env.BASE_PATH ?? `/${REPO_NAME}/`
-const REPO_OWNER = (process.env.GITHUB_REPOSITORY?.split('/')[0] ?? 'brother12334').toLowerCase()
+const REPO_OWNER = (process.env.GITHUB_REPOSITORY?.split('/')[0] ?? 'ichbleibhier').toLowerCase()
 // Absolute site URL for social previews (og:image must be absolute). SITE_URL overrides it for custom domains.
 const SITE_URL = process.env.SITE_URL ?? `https://${REPO_OWNER}.github.io${REPO_BASE}`
 

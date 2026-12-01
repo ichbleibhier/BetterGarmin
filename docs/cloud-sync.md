@@ -182,7 +182,7 @@ It needs a GitHub token the Worker can use to start the workflow:
 4. Generate, and copy the token.
 5. In Cloudflare: your Worker → **Settings → Variables and Secrets**. Add a
    **Secret** `GITHUB_TOKEN` (the token), and **Text** variables
-   `GITHUB_REPO` (e.g. `brother12334/BetterGarmin`) and `GITHUB_REF` (the
+   `GITHUB_REPO` (e.g. `ichbleibhier/BetterGarmin`) and `GITHUB_REF` (the
    branch the workflow lives on). If you deployed from the dashboard, also
    paste the latest `worker/dashboard-worker.js` into the editor and Deploy.
 

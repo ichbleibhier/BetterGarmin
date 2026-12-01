@@ -15,7 +15,7 @@ export interface Env {
   ALLOWED_ORIGIN?: string
   /** Optional, for "Sync now": a GitHub token allowed to run this repo's Actions workflows. */
   GITHUB_TOKEN?: string
-  /** owner/repo that holds the sync workflow, e.g. brother12334/BetterGarmin */
+  /** owner/repo that holds the sync workflow, e.g. ichbleibhier/BetterGarmin */
   GITHUB_REPO?: string
   /** Branch the workflow runs on. */
   GITHUB_REF?: string
